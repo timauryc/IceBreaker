@@ -16,6 +16,7 @@ def index():
 
 @app.route("/process", methods=["POST"])
 def process():
+    app.logger.info("Processing ice breaker request")
     name = request.form["name"]
     summary_and_facts, interests, ice_breakers, profile_pic_url = ice_break_with(
         name=name
